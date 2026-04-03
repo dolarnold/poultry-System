@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PoultryPro | Dashboard</title>
+    <link rel="stylesheet" href="{% static 'poultry_app/css/style.css' %}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>PoultryPro Admin</h2>
+    <a href="#">🏠 Dashboard</a>
+    <a href="/admin/poultry_app/flock/">🐤 Flocks</a>
+    <a href="#">📦 Feed Management</a>
+    <a href="#">📊 Reports</a>
+    <a href="/admin/">⚙️ Settings</a>
+</div>
+
+<div class="main-content">
+    <h1>Overview Dashboard</h1>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Total Active Birds</h3>
+            <p>{{ total_birds }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Eggs (Good)</h3>
+            <p>{{ total_eggs }}</p>
+        </div>
+        <div class="stat-card" style="border-left-color: #f39c12;">
+            <h3>Flocks Active</h3>
+            <p>{{ flocks.count }}</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <h3>Recent Collections</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Flock</th>
+                        <th>Eggs</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in recent_records %}
+                    <tr>
+                        <td>{{ record.collection_date }}</td>
+                        <td>{{ record.flock.name }}</td>
+                        <td>{{ record.quantity_good }}</td>
+                        <td><a href="{% url 'update_egg_record' record.pk %}" style="color: #3498db;">Edit</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">No data available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <h3>New Collection</h3>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn-submit">Save Entry</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

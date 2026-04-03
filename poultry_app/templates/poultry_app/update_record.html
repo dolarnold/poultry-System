@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Record</title>
+    <link rel="stylesheet" href="{% static 'poultry_app/css/style.css' %}">
+</head>
+<body>
+    <h1>Edit Production Record</h1>
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="background-color: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 4px;">
+                Update Record
+            </button>
+            <a href="{% url 'dashboard' %}" style="margin-left: 10px; color: #666;">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
